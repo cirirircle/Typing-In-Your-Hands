@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Typing, In Your Hands</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer>
+</script>
+</head>
+<body>
+<aside class="sidebar">
+<a class="brand" href="#">
+<b>t<span>✦</span>
+</b>
+<div>Typing<small>IN YOUR HANDS</small>
+</div>
+</a>
+<p class="eyebrow nav-label">YOUR LITTLE SPACE</p>
+<nav>
+<button class="active" id="practice-nav">⌨ <span>Typing practice</span>
+<i>•</i>
+</button>
+<button id="lessons-nav">▤ <span>Explore lessons</span>
+</button>
+<button id="history-nav">◷ <span>Your progress</span>
+</button>
+</nav>
+<div class="sidebar-bottom">
+<div class="plant">🌱</div>
+<h3>Small steps.<br>Steady progress.</h3>
+<p>A little better, every day.</p>
+</div>
+<div class="desktop-note">⌘ &nbsp; Made for your keyboard</div>
+</aside>
+<main>
+<header>
+<span>Your workspace &nbsp; / &nbsp; <b>Typing practice</b>
+</span>
+<span class="header-note">● &nbsp; A good day to get a little better</span>
+</header>
+<div class="page-heading">
+<div>
+<p class="eyebrow">FIND YOUR FLOW</p>
+<h1>A little practice. A lot of progress.</h1>
+<p>Settle in, take a breath, and let your fingers do their thing.</p>
+</div>
+<span class="heading-flower">✳<i>✦</i>
+</span>
+</div>
+<div class="workspace">
+<div class="practice-column">
+<section class="practice-card">
+<div class="card-heading">
+<h2>⌨ &nbsp; Your practice, your pace</h2>
+<span id="session-badge" class="badge">● Ready when you are</span>
+</div>
+<div class="stats">
+<div id="speed-stat">
+<label>TYPING SPEED <span title="Correct current characters, including spaces and punctuation, divided by 5 and elapsed minutes.">ⓘ</span>
+</label>
+<p>
+<b id="wpm">0</b> <span>WPM</span>
+</p>
+<small>Find your natural rhythm</small>
+</div>
+<div>
+<label>ACCURACY <span title="Correct insertion attempts divided by all insertion attempts, including corrected errors.">ⓘ</span>
+</label>
+<p>
+<b id="accuracy">100</b> <span>%</span>
+</p>
+<small>A little care goes a long way</small>
+</div>
+<div>
+<label id="time-label">TIME REMAINING</label>
+<p>
+<b id="time">01:00</b> <span>◷</span>
+</p>
+<small id="time-caption">Your one-minute moment</small>
+</div>
+</div>
+<div class="passage-meta">
+<span>▤ &nbsp; <span id="lesson-label">Everyday moments</span> &nbsp;·&nbsp; <span id="language-label">English</span>
+</span>
+<span id="word-count">
+</span>
+</div>
+<div class="typing-zone" id="typing-zone">
+<div id="passage" class="passage" aria-hidden="true">
+</div>
+<label class="sr-only" for="typing-input">Type the passage with your physical keyboard</label>
+<textarea id="typing-input" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" aria-describedby="passage-accessible typing-hint">
+</textarea>
+<p id="passage-accessible" class="sr-only">
+</p>
+<div id="focus-prompt" class="focus-prompt">⌨ &nbsp; Click here, then start typing</div>
+</div>
+<div class="typing-bottom">
+<span id="typing-hint">● Your timer starts with your first keystroke</span>
+<span id="character-progress">
+</span>
+</div>
+<div class="progress-track">
+<span id="progress-fill">
+</span>
+</div>
+<div class="actions">
+<button id="restart-button" class="button subtle">↻ &nbsp; Restart</button>
+<button id="new-text-button" class="button subtle">⇄ &nbsp; New text</button>
+<button id="finish-button" class="button primary" disabled>Finish session ↗</button>
+</div>
+</section>
+<section class="keyboard-card">
+<div class="keyboard-heading">
+<span>⌨ &nbsp; A little guide for your fingers</span>
+<small>LIVE KEYBOARD</small>
+</div>
+<div id="keyboard" class="keyboard" aria-label="Live physical keyboard visualization">
+</div>
+<div class="keyboard-footer">
+<span>● Home row is your happy place</span>
+<span>Relax your shoulders. You’ve got this.</span>
+</div>
+</section>
+<div class="formula-note"><strong>How English WPM works</strong><p>WPM = (correct characters ÷ 5) ÷ elapsed minutes. One standard “word” means five characters, including correctly typed spaces and punctuation. Corrected characters are not counted twice. Other languages are practice-only: no English WPM.</p><p>Accuracy = correct character-entry attempts ÷ all character-entry attempts × 100. Correcting an error does not remove that attempt.</p></div>
+<p class="bottom-note">✧ &nbsp; Progress isn’t always faster. Sometimes it’s just feeling a little more at home.</p>
+</div>
+<aside class="right-column">
+<section class="settings-card">
+<div class="card-heading">
+<h2>Make it yours</h2>
+<span>⚙</span>
+</div>
+<p class="description">A practice that fits your day.</p>
+<label class="field-label" for="language-select">Practice language</label>
+<select id="language-select">
+<option value="en">◎ &nbsp; English</option>
+<option value="es">Español</option>
+<option value="fr">Français</option>
+<option value="de">Deutsch</option>
+<option value="zh">中文 · Chinese</option>
+</select>
+<label class="field-label" for="lesson-select">Your lesson</label>
+<select id="lesson-select">
+<option value="everyday">Everyday moments</option>
+<option value="nature">A breath of nature</option>
+<option value="focus">Finding your focus</option>
+<option value="essentials">Keyboard essentials</option>
+</select>
+<label class="field-label">Timer mode</label>
+<div class="segmented">
+<button id="countdown-mode" aria-pressed="false">◷ Countdown</button>
+<button id="stopwatch-mode" class="selected" aria-pressed="true">⏱ Stopwatch</button>
+</div>
+<div id="duration-controls">
+<label class="field-label" for="duration-input">Practice duration <span>minutes</span>
+</label>
+<div class="duration-presets">
+<button data-minutes="1" class="selected">1 min</button>
+<button data-minutes="3">3 min</button>
+<button data-minutes="5">5 min</button>
+<label>
+<input id="duration-input" type="number" value="1" min="0.1" max="120" step="0.1" aria-label="Custom duration in minutes">
+<span>min</span>
+</label>
+</div>
+</div>
+<p id="stopwatch-note" class="setting-note" hidden>Finish whenever you like. Stops after more than 60 seconds without typing.</p>
+<div class="sound-setting">
+<div>
+<label for="sound-toggle">Keyboard sounds</label>
+<small>A soft click, a little rhythm</small>
+</div>
+<label class="toggle">
+<input id="sound-toggle" type="checkbox" checked>
+<span>
+</span>
+</label>
+</div>
+<p id="settings-footnote" class="settings-footnote">♡ &nbsp; No pressure. Just practice.</p>
+</section>
+<section class="pet-card">
+<div class="pet-heading">
+<span class="eyebrow">YOUR DESK BUDDY</span>
+<select id="pet-select" aria-label="Choose your companion">
+<option value="cat">Cat</option>
+<option value="bunny">Bunny</option>
+<option value="fox">Fox</option>
+<option value="bear">Bear</option>
+</select>
+</div>
+<h2 id="pet-title">Meet Miso.</h2>
+<p>A quiet little cheerleader, just for you.</p>
+<button id="pet-button" class="pet-stage" aria-label="Play with Miso the cat">
+<span class="spark one">✦</span>
+<span class="spark two">✧</span>
+<span class="pet-floor">
+</span>
+<span id="pet-art" class="pet cat" aria-hidden="true">
+</span>
+</button>
+<div id="pet-message" class="pet-message">Good things take a little practice.</div>
+<p class="pet-hint">♡ &nbsp; Click your buddy for a little joy</p>
+</section>
+<div class="tip">
+<span>☀</span>
+<p>
+<b>A friendly reminder</b>Your best pace is the one that feels right for you.</p>
+</div>
+</aside>
+</div>
+<footer>Typing, In Your Hands · Made for mindful practice.<span>A few minutes, all for you. ♡</span>
+</footer>
+</main>
+<dialog id="results-dialog" aria-labelledby="results-title">
+<button class="dialog-close" data-close="results-dialog" aria-label="Close results">×</button>
+<div class="dialog-symbol">✦</div>
+<p class="eyebrow">ONE LITTLE STEP FORWARD</p>
+<h2 id="results-title">Look at you go.</h2>
+<p id="result-reason">
+</p>
+<div class="result-stats">
+<div id="result-speed-stat">
+<b id="result-wpm">
+</b>
+<span>WPM</span>
+</div>
+<div>
+<b id="result-accuracy">
+</b>
+<span>Accuracy</span>
+</div>
+<div>
+<b id="result-time">
+</b>
+<span>Practice time</span>
+</div>
+</div>
+<p id="result-feedback" class="feedback">
+</p>
+<button id="view-accuracy-button" class="button subtle">View accuracy breakdown ↗</button>
+<div id="accuracy-breakdown" hidden>
+</div>
+<div class="dialog-actions">
+<button id="encouragement-button" class="button subtle">A little encouragement ♡</button>
+<button id="practice-again-button" class="button primary">Practice again ↻</button>
+</div>
+</dialog>
+<dialog id="encouragement-dialog" aria-labelledby="encouragement-title">
+<button id="cancel-encouragement" class="dialog-close" aria-label="Cancel encouragement">×</button>
+<div class="dialog-symbol">♡</div>
+<p class="eyebrow">A NOTE, JUST FOR YOU</p>
+<h2 id="encouragement-title">You’re doing beautifully.</h2>
+<p id="encouragement-english">
+</p>
+<p id="encouragement-chinese" lang="zh">
+</p>
+<button id="encouragement-done" class="button primary">Keep the good feeling ✦</button>
+</dialog>
+<dialog id="history-dialog" aria-labelledby="history-title">
+<button class="dialog-close" data-close="history-dialog" aria-label="Close progress">×</button>
+<p class="eyebrow">SMALL STEPS ADD UP</p>
+<h2 id="history-title">Your little milestones.</h2>
+<p>Your latest 20 sessions, saved only on this device.</p>
+<div id="history-list">
+</div>
+<button id="clear-history-button" class="button subtle">Clear local history</button>
+</dialog>
+<div id="toast" class="toast" role="status" aria-live="polite">
+</div>
+</body>
+</html>
